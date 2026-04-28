@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Low CGPA, High Scholarships</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #687386;
+      --primary: #e84c3d;
+      --primary-dark: #c0392b;
+      --green: #178f57;
+      --border: #e6e8ef;
+      --shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .site-header {
+      background: linear-gradient(135deg, #16213e, #e84c3d);
+      color: white;
+      padding: 54px 20px 46px;
+      text-align: center;
+    }
+
+    .site-header h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .site-header p {
+      max-width: 760px;
+      margin: 0 auto;
+      color: rgba(255,255,255,0.9);
+      font-size: 1.08rem;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .toolbar {
+      margin: -28px auto 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+
+    .stats {
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-bottom: 50px;
+    }
+
+    .post-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      min-height: 330px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 38px rgba(20, 30, 60, 0.13);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: #fff2f0;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .badge.green {
+      background: #ecfff5;
+      color: var(--green);
+    }
+
+    .post-title {
+      font-size: 1.28rem;
+      line-height: 1.25;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .summary {
+      color: var(--muted);
+      margin: 0 0 18px;
+      flex: 1;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: auto;
+    }
+
+    .read-more {
+      display: inline-block;
+      margin-top: 14px;
+      background: var(--primary);
+      color: white;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .read-more:hover { background: var(--primary-dark); }
+
+    .detail-page {
+      max-width: 860px;
+      margin: -24px auto 56px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(22px, 4vw, 44px);
+    }
+
+    .back-link {
+      display: inline-block;
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 700;
+      margin-bottom: 22px;
+    }
+
+    .detail-title {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      line-height: 1.12;
+      margin: 0 0 16px;
+      letter-spacing: -0.8px;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 28px;
+    }
+
+    .section {
+      margin-top: 34px;
+    }
+
+    .section h2 {
+      font-size: 1.18rem;
+      margin: 0 0 12px;
+      color: var(--primary-dark);
+    }
+
+    .story-text, .original-text {
+      white-space: pre-wrap;
+      background: #fafbff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .highlights-list {
+      padding-left: 20px;
+      margin: 0;
+    }
+
+    .highlights-list li {
+      margin: 8px 0;
+    }
+
+    .empty, .error {
+      text-align: center;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .toolbar { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+      .site-header { padding-top: 42px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Low CGPA, High Scholarships</h1>
+    <p>Real stories of students who turned weak grades, backlogs, and setbacks into global scholarship wins.</p>
+  </header>
+
+  <main class="container">
+    <div id="app">
+      <div class="empty">Loading posts...</div>
+    </div>
+  </main>
+
+  <script>
+    const POSTS_URL = `./posts.json?v=${Date.now()}`;
+    const app = document.getElementById("app");
+
+    function escapeHTML(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+    }
+
+    function shortText(text, limit = 170) {
+      const clean = String(text || "").trim();
+      if (clean.length <= limit) return clean;
+      return clean.slice(0, limit).trim() + "...";
+    }
+
+    function getPostIdFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("post");
+    }
+
+    async function getPosts() {
+      const response = await fetch(POSTS_URL);
+      if (!response.ok) throw new Error("Could not load posts.json");
+      const data = await response.json();
+      return Array.isArray(data.posts) ? data.posts : [];
+    }
+
+    function renderHome(posts) {
+      const sortedPosts = [...posts].reverse();
+
+      app.innerHTML = `
+        <section class="toolbar">
+          <input id="search" class="search-box" type="search" placeholder="Search by name, country, scholarship, CGPA..." />
+          <div class="stats"><span id="count">${sortedPosts.length}</span> stories</div>
+        </section>
+        <section id="postsGrid" class="grid"></section>
+      `;
+
+      const grid = document.getElementById("postsGrid");
+      const search = document.getElementById("search");
+      const count = document.getElementById("count");
+
+      function draw(list) {
+        count.textContent = list.length;
+
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="empty">No matching posts found.</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map(post => {
+          const id = escapeHTML(post.id || "");
+          const title = escapeHTML(post.title || "Untitled Story");
+          const student = escapeHTML(post.student || "Unknown Student");
+          const cgpa = escapeHTML(post.cgpa || "N/A");
+          const scholarship = escapeHTML(post.scholarship || "Scholarship not mentioned");
+          const country = escapeHTML(post.country || "Country not mentioned");
+          const summary = escapeHTML(shortText(post.summary || post.story || "No summary available."));
+          const date = escapeHTML(post.saved_date || "");
+
+          return `
+            <article class="post-card">
+              <div class="badge-row">
+                <span class="badge">CGPA ${cgpa}</span>
+                <span class="badge green">${country}</span>
+              </div>
+              <h2 class="post-title">${title}</h2>
+              <p class="summary">${summary}</p>
+              <div class="meta">
+                <strong>${student}</strong><br />
+                ${scholarship}<br />
+                ${date}
+              </div>
+              <a class="read-more" href="?post=${id}">Read Full Story</a>
+            </article>
+          `;
+        }).join("");
+      }
+
+      search.addEventListener("input", () => {
+        const q = search.value.toLowerCase().trim();
+
+        const filtered = sortedPosts.filter(post => {
+          const searchable = [
+            post.title,
+            post.student,
+            post.cgpa,
+            post.scholarship,
+            post.country,
+            post.summary,
+            post.story,
+            ...(post.highlights || [])
+          ].join(" ").toLowerCase();
+
+          return searchable.includes(q);
+        });
+
+        draw(filtered);
+      });
+
+      draw(sortedPosts);
+    }
+
+    function renderDetail(posts, postId) {
+      const post = posts.find(p => String(p.id) === String(postId));
+
+      if (!post) {
+        app.innerHTML = `
+          <div class="detail-page">
+            <a class="back-link" href="./index.html">← Back to all stories</a>
+            <div class="error">Post not found.</div>
+          </div>
+        `;
+        return;
+      }
+
+      const highlights = Array.isArray(post.highlights) ? post.highlights : [];
+
+      app.innerHTML = `
+        <article class="detail-page">
+          <a class="back-link" href="./index.html">← Back to all stories</a>
+
+          <h1 class="detail-title">${escapeHTML(post.title || "Untitled Story")}</h1>
+
+          <div class="detail-meta">
+            <span class="badge">Student: ${escapeHTML(post.student || "Unknown")}</span>
+            <span class="badge">CGPA: ${escapeHTML(post.cgpa || "N/A")}</span>
+            <span class="badge green">${escapeHTML(post.country || "Not mentioned")}</span>
+            <span class="badge green">${escapeHTML(post.scholarship || "Scholarship not mentioned")}</span>
+          </div>
+
+          <section class="section">
+            <h2>Summary</h2>
+            <p>${escapeHTML(post.summary || "No summary available.")}</p>
+          </section>
+
+          <section class="section">
+            <h2>Key Highlights</h2>
+            <ul class="highlights-list">
+              ${highlights.map(item => `<li>${escapeHTML(item)}</li>`).join("") || "<li>No highlights available.</li>"}
+            </ul>
+          </section>
+
+          <section class="section">
+            <h2>Story</h2>
+            <div class="story-text">${escapeHTML(post.story || "No story available.")}</div>
+          </section>
+
+          <section class="section">
+            <h2>Original Facebook Post</h2>
+            <div class="original-text">${escapeHTML(post.original_post || "Original post not available.")}</div>
+          </section>
+
+          <section class="section">
+            <h2>Saved Date</h2>
+            <p>${escapeHTML(post.saved_date || "Not available")}</p>
+          </section>
+        </article>
+      `;
+    }
+
+    async function init() {
+      try {
+        const posts = await getPosts();
+        const postId = getPostIdFromURL();
+
+        if (postId) {
+          renderDetail(posts, postId);
+        } else {
+          renderHome(posts);
+        }
+      } catch (error) {
+        console.error(error);
+        app.innerHTML = `
+          <div class="error">
+            <h2>Error loading posts</h2>
+            <p>Make sure posts.json is in the same folder as index.html.</p>
+            <p>For local testing, run: <strong>python -m http.server 8000</strong></p>
+          </div>
+        `;
+      }
+    }
+
+    init();
+  </script>
+</body>
+</html>
